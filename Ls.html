@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brilliant Rose - Valentine's Animation</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    background:radial-gradient(circle at top, #ff4d6d, #590d22, #000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    font-family:'Georgia', serif;
+}
+
+/* Soft glowing light behind rose */
+.glow{
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle, rgba(255,0,85,0.6), transparent 70%);
+    filter:blur(80px);
+    animation:pulse 4s infinite alternate;
+}
+
+/* Rose Container */
+.rose{
+    position:relative;
+    width:300px;
+    height:400px;
+    animation:appear 3s ease forwards;
+}
+
+/* Stem */
+.stem{
+    position:absolute;
+    bottom:0;
+    left:145px;
+    width:10px;
+    height:0;
+    background:linear-gradient(to top,#14532d,#22c55e);
+    border-radius:10px;
+    animation:growStem 4s forwards;
+}
+
+/* Leaf */
+.leaf{
+    position:absolute;
+    width:80px;
+    height:40px;
+    background:linear-gradient(to right,#166534,#22c55e);
+    border-radius:50% 50% 50% 50%;
+    transform:rotate(-30deg);
+    opacity:0;
+    animation:showLeaf 3s 3s forwards;
+}
+.leaf.left{ left:70px; bottom:120px; }
+.leaf.right{ left:150px; bottom:170px; transform:rotate(40deg); }
+
+/* Petals */
+.petal{
+    position:absolute;
+    width:120px;
+    height:160px;
+    background:radial-gradient(circle at 50% 30%, #ff1e56, #b3003c);
+    border-radius:60% 60% 60% 60%;
+    top:80px;
+    left:90px;
+    transform-origin:bottom center;
+    opacity:0;
+    box-shadow:0 0 30px #ff4d6d;
+}
+
+/* Individual Petal Animations */
+.p1{ animation:bloom1 3s 4s forwards; }
+.p2{ animation:bloom2 3s 4.5s forwards; }
+.p3{ animation:bloom3 3s 5s forwards; }
+.p4{ animation:bloom4 3s 5.5s forwards; }
+.p5{ animation:bloom5 3s 6s forwards; }
+
+/* Letter */
+.letter{
+    position:absolute;
+    bottom:-250px;
+    width:350px;
+    padding:25px;
+    background:linear-gradient(to bottom,#fff,#ffe4ec);
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    opacity:0;
+    animation:showLetter 6s 9s forwards, floatLetter 5s 15s infinite alternate;
+}
+
+.letter h2{
+    color:#b3003c;
+    margin-bottom:10px;
+}
+
+.letter p{
+    color:#590d22;
+    font-size:15px;
+}
+
+/* Sparkles */
+.sparkle{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    opacity:0;
+    animation:sparkleMove 5s infinite;
+}
+
+/* Animations */
+
+@keyframes appear{
+    from{ transform:scale(0); opacity:0;}
+    to{ transform:scale(1); opacity:1;}
+}
+
+@keyframes growStem{
+    from{ height:0;}
+    to{ height:250px;}
+}
+
+@keyframes showLeaf{
+    to{ opacity:1;}
+}
+
+@keyframes bloom1{
+    to{ transform:rotate(-30deg) scale(1.1); opacity:1;}
+}
+@keyframes bloom2{
+    to{ transform:rotate(30deg) scale(1.1); opacity:1;}
+}
+@keyframes bloom3{
+    to{ transform:rotate(-60deg) scale(1.1); opacity:1;}
+}
+@keyframes bloom4{
+    to{ transform:rotate(60deg) scale(1.1); opacity:1;}
+}
+@keyframes bloom5{
+    to{ transform:scale(1.2); opacity:1;}
+}
+
+@keyframes showLetter{
+    to{ bottom:40px; opacity:1;}
+}
+
+@keyframes floatLetter{
+    from{ transform:translateY(0);}
+    to{ transform:translateY(-15px);}
+}
+
+@keyframes pulse{
+    from{ transform:scale(1);}
+    to{ transform:scale(1.1);}
+}
+
+@keyframes sparkleMove{
+    0%{ opacity:0; transform:translateY(0);}
+    50%{ opacity:1;}
+    100%{ opacity:0; transform:translateY(-200px);}
+}
+
+/* Fade out after 3 minutes */
+@keyframes fadeOut{
+    to{ opacity:0;}
+}
+.fade{
+    animation:fadeOut 5s forwards;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="rose" id="rose">
+    <div class="stem"></div>
+    <div class="leaf left"></div>
+    <div class="leaf right"></div>
+
+    <div class="petal p1"></div>
+    <div class="petal p2"></div>
+    <div class="petal p3"></div>
+    <div class="petal p4"></div>
+    <div class="petal p5"></div>
+</div>
+
+<div class="letter">
+    <h2>Happy Valentine's Day ❤️</h2>
+    <p>
+        My Love,<br><br>
+        Like this rose, my heart blooms only for you.
+        Every petal carries my gratitude, every color reflects my passion,
+        and every sparkle shines because of your smile.<br><br>
+        You are my today, my tomorrow, and my forever.
+        I will always cherish you. 🌹✨
+    </p>
+</div>
+
+<!-- Sparkles -->
+<script>
+for(let i=0;i<40;i++){
+    let s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    s.style.animationDelay=Math.random()*5+"s";
+    document.body.appendChild(s);
+}
+
+// Fade everything after 3 minutes
+setTimeout(()=>{
+    document.body.classList.add("fade");
+},180000);
+</script>
+
+</body>
+</html>
